@@ -21,10 +21,10 @@
         <a href="#about">About</a>
     </div>
 
-    <div class="nav-actions">
-        <a href="#" class="login">Login</a>
-        <a href="#" class="btn btn-small">Get Started ↗</a>
-    </div>
+  <div class="nav-actions">
+    <a href="{{ route('login') }}" class="login">Login</a>
+    <a href="{{ route('register') }}" class="btn btn-small">Get Started ↗</a>
+</div>
 </nav>
 
 <main>
