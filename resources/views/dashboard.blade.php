@@ -375,50 +375,6 @@
 
         </section>
 
-        <!-- QUICK ACCESS -->
-<section class="quick-access">
-
-    <div class="section-title">
-        <div>
-            <span class="eyebrow">QUICK ACCESS</span>
-            <h2>Start Security Scan</h2>
-            <p>Select a module to start analyzing.</p>
-        </div>
-    </div>
-
-    <div class="quick-grid">
-
-        <a href="{{ route('url-scanner.index') }}" class="quick-card">
-            <span class="quick-icon">↗</span>
-            <h3>URL Scanner</h3>
-            <p>Analyze suspicious URLs and phishing threats.</p>
-            <span class="quick-link">Start Scan →</span>
-        </a>
-
-        <a href="{{ route('ip-scanner.index') }}" class="quick-card">
-            <span class="quick-icon">⌘</span>
-            <h3>IP Scanner</h3>
-            <p>Examine IP addresses and security risks.</p>
-            <span class="quick-link">Start Scan →</span>
-        </a>
-
-        <a href="{{ route('domain-scanner.index') }}" class="quick-card">
-            <span class="quick-icon">◎</span>
-            <h3>Domain Analyzer</h3>
-            <p>Analyze domain reputation and DNS records.</p>
-            <span class="quick-link">Start Scan →</span>
-        </a>
-
-        <a href="{{ route('file-scanner.index') }}" class="quick-card">
-            <span class="quick-icon">▤</span>
-            <h3>File Scanner</h3>
-            <p>Analyze file hashes and suspicious indicators.</p>
-            <span class="quick-link">Start Scan →</span>
-        </a>
-
-    </div>
-
-</section>
 
         <!-- STATISTICS -->
         <section class="stats-grid">
