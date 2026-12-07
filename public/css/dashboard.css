@@ -657,7 +657,7 @@ footer {
         padding: 20px;
     }
 
-   /* MOBILE HAMBURGER BUTTON */
+ /* MOBILE HAMBURGER BUTTON */
 
 .mobile-menu-btn {
     display: none;
@@ -672,6 +672,8 @@ footer {
     font-size: 23px;
     cursor: pointer;
     flex-shrink: 0;
+    visibility: visible;
+    opacity: 1;
 }
 
 .topbar-left {
@@ -690,13 +692,5 @@ footer {
         align-items: center;
         gap: 12px;
     }
-}
-/* DEBUG HAMBURGER */
-.mobile-menu-btn {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative;
-    z-index: 9999;
 }
 }

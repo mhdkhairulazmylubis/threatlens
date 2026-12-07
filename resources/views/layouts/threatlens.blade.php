@@ -10,7 +10,7 @@
     <title>@yield('title', 'ThreatLens')</title>
 
     <!-- Main Dashboard CSS -->
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}?v=3">
 
     <!-- CSS khusus setiap halaman -->
     @yield('styles')
