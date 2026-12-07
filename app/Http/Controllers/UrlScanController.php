@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\Log;
 
 class UrlScanController extends Controller
 {
-    // Memulai pemindaian URL
+    /**
+     * Memulai pemindaian URL.
+     */
     public function scan(
         Request $request,
         VirusTotalService $virusTotal
@@ -38,7 +40,7 @@ class UrlScanController extends Controller
         $url = $request->input('url');
         $host = parse_url($url, PHP_URL_HOST);
 
-        // Tolak hostname lokal dan internal
+        // Tolak hostname lokal dan internal.
         if (
             !$host ||
             $host === 'localhost' ||
@@ -52,7 +54,7 @@ class UrlScanController extends Controller
             ], 422);
         }
 
-        // Tolak IP private dan reserved
+        // Tolak IP private dan reserved.
         if (filter_var($host, FILTER_VALIDATE_IP)) {
             $publicIp = filter_var(
                 $host,
@@ -68,7 +70,7 @@ class UrlScanController extends Controller
             }
         }
 
-        // Simpan data pemindaian
+        // Simpan data pemindaian.
         $scan = UrlScan::create([
             'user_id' => $request->user()->id,
             'url' => $url,
@@ -76,7 +78,7 @@ class UrlScanController extends Controller
         ]);
 
         try {
-            // Kirim URL ke VirusTotal
+            // Kirim URL ke VirusTotal.
             $result = $virusTotal->scanUrl($url);
 
             $analysisId = data_get($result, 'data.id');
@@ -102,6 +104,10 @@ class UrlScanController extends Controller
 
         } catch (ConnectionException $e) {
 
+            Log::error('VirusTotal Connection Error', [
+                'message' => $e->getMessage(),
+            ]);
+
             $scan->update([
                 'status' => 'failed',
                 'error_message' => 'Koneksi ke VirusTotal gagal.',
@@ -114,45 +120,63 @@ class UrlScanController extends Controller
 
         } catch (RequestException $e) {
 
+            $apiStatus = $e->response->status();
+
+            $apiError = $e->response->json('error.message')
+                ?? 'Tidak ada detail error dari VirusTotal.';
+
+            Log::warning('VirusTotal URL Scan Rejected', [
+                'api_status' => $apiStatus,
+                'api_error' => $apiError,
+            ]);
+
+            $message = match ($apiStatus) {
+                400 => 'Format URL ditolak oleh VirusTotal.',
+                401 => 'API Key VirusTotal tidak valid.',
+                403 => 'Akses VirusTotal ditolak. Periksa izin API.',
+                429 => 'Kuota atau batas permintaan VirusTotal tercapai.',
+                default => 'VirusTotal gagal memproses permintaan.',
+            };
+
             $scan->update([
                 'status' => 'failed',
-                'error_message' => 'VirusTotal menolak permintaan.',
+                'error_message' => $message,
             ]);
 
             return response()->json([
                 'success' => false,
-                'message' => 'VirusTotal menolak permintaan. Periksa API Key atau kuota API.',
-                'api_status' => $e->response->status(),
+                'message' => $message,
+                'api_status' => $apiStatus,
             ], 502);
 
-        } 
-            catch (\Throwable $e) {
+        } catch (\Throwable $e) {
 
-                Log::error('ThreatLens URL Scanner Error', [
-                    'message' => $e->getMessage(),
-                    'exception' => get_class($e),
-                ]);
+            Log::error('ThreatLens URL Scanner Error', [
+                'message' => $e->getMessage(),
+                'exception' => get_class($e),
+            ]);
 
-                $scan->update([
-                    'status' => 'failed',
-                    'error_message' => 'Terjadi kesalahan saat memulai analisis.',
-                ]);
+            $scan->update([
+                'status' => 'failed',
+                'error_message' => 'Terjadi kesalahan saat memulai analisis.',
+            ]);
 
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Gagal memulai analisis URL.',
-                ], 500);
-            }
-
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal memulai analisis URL.',
+            ], 500);
+        }
     }
 
-    // Mengambil hasil analisis
+    /**
+     * Mengambil hasil analisis URL.
+     */
     public function result(
         Request $request,
         UrlScan $scan,
         VirusTotalService $virusTotal
     ) {
-        // Pastikan pengguna hanya mengakses hasil miliknya
+        // Pastikan pengguna hanya mengakses hasil miliknya.
         abort_unless(
             $scan->user_id === $request->user()->id,
             404
@@ -171,30 +195,38 @@ class UrlScanController extends Controller
                 $scan->analysis_id
             );
 
-            $attributes = data_get($result, 'data.attributes', []);
+            $attributes = data_get(
+                $result,
+                'data.attributes',
+                []
+            );
 
             $analysisStatus = $attributes['status'] ?? 'queued';
 
-            if (in_array($analysisStatus, ['queued', 'in-progress'], true)) {
-    return response()->json([
-        'success' => true,
-        'status' => $analysisStatus,
-        'message' => 'Analisis masih berlangsung.',
-    ], 202);
-}
+            if (in_array(
+                $analysisStatus,
+                ['queued', 'in-progress'],
+                true
+            )) {
+                return response()->json([
+                    'success' => true,
+                    'status' => $analysisStatus,
+                    'message' => 'Analisis masih berlangsung.',
+                ], 202);
+            }
 
-        if ($analysisStatus !== 'completed') {
-            $scan->update([
-                'status' => 'failed',
-                'error_message' => 'Analisis VirusTotal gagal.',
-            ]);
+            if ($analysisStatus !== 'completed') {
+                $scan->update([
+                    'status' => 'failed',
+                    'error_message' => 'Analisis VirusTotal gagal.',
+                ]);
 
-            return response()->json([
-                'success' => false,
-                'status' => 'failed',
-                'message' => 'Analisis URL gagal diproses.',
-            ], 502);
-        }
+                return response()->json([
+                    'success' => false,
+                    'status' => 'failed',
+                    'message' => 'Analisis URL gagal diproses.',
+                ], 502);
+            }
 
             $stats = $attributes['stats'] ?? [];
 
@@ -236,6 +268,10 @@ class UrlScanController extends Controller
 
         } catch (ConnectionException $e) {
 
+            Log::error('VirusTotal Result Connection Error', [
+                'message' => $e->getMessage(),
+            ]);
+
             return response()->json([
                 'success' => false,
                 'message' => 'Koneksi ke VirusTotal gagal.',
@@ -243,51 +279,85 @@ class UrlScanController extends Controller
 
         } catch (RequestException $e) {
 
+            $apiStatus = $e->response->status();
+
+            Log::warning('VirusTotal Result Rejected', [
+                'api_status' => $apiStatus,
+                'api_error' => $e->response->json('error.message'),
+            ]);
+
             return response()->json([
                 'success' => false,
                 'message' => 'Gagal mengambil hasil dari VirusTotal.',
-                'api_status' => $e->response->status(),
+                'api_status' => $apiStatus,
             ], 502);
+
+        } catch (\Throwable $e) {
+
+            Log::error('ThreatLens URL Result Error', [
+                'message' => $e->getMessage(),
+                'exception' => get_class($e),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat mengambil hasil analisis.',
+            ], 500);
         }
     }
 
-            
-            public function history(\Illuminate\Http\Request $request)
-            {
-                $filters = $request->validate([
-                    'q' => ['nullable', 'string', 'max:255'],
-                    'status' => ['nullable', 'in:completed,failed'],
-                    'risk' => ['nullable', 'in:low,medium,high'],
-                ]);
+    /**
+     * Menampilkan riwayat pemindaian.
+     */
+    public function history(Request $request)
+    {
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', 'in:completed,failed'],
+            'risk' => ['nullable', 'in:low,medium,high'],
+        ]);
 
-                $query = \App\Models\UrlScan::where('user_id', auth()->id());
+        $query = UrlScan::where(
+            'user_id',
+            auth()->id()
+        );
 
-                if (!empty($filters['q'])) {
-                    $query->where('url', 'like', '%' . $filters['q'] . '%');
-                }
-
-                if (!empty($filters['status'])) {
-                    $query->where('status', $filters['status']);
-                }
-
-                if (!empty($filters['risk'])) {
-                    $query->where('risk_level', $filters['risk']);
-                }
-
-                $scans = $query->latest()
-                    ->paginate(10)
-                    ->withQueryString();
-
-                return view('scanner.history', compact('scans', 'filters'));
-            }
-
-
-
-        public function detail(\App\Models\UrlScan $scan)
-        {
-            abort_unless($scan->user_id === auth()->id(), 404);
-
-            return view('scanner.detail', compact('scan'));
+        if (!empty($filters['q'])) {
+            $query->where(
+                'url',
+                'like',
+                '%' . $filters['q'] . '%'
+            );
         }
 
+        if (!empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+
+        if (!empty($filters['risk'])) {
+            $query->where('risk_level', $filters['risk']);
+        }
+
+        $scans = $query->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view(
+            'scanner.history',
+            compact('scans', 'filters')
+        );
+    }
+
+    /**
+     * Menampilkan detail pemindaian.
+     */
+    public function detail(UrlScan $scan)
+    {
+        abort_unless(
+            $scan->user_id === auth()->id(),
+            404
+        );
+
+        return view('scanner.detail', compact('scan'));
+    }
 }
