@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -310,10 +311,10 @@ Route::middleware('auth')->group(function () {
         // MERGE RECENT SCANS
         // =====================================
 
-        $recentScans = $recentUrlScans
-            ->merge($recentIpScans)
-            ->merge($recentDomainScans)
-            ->merge($recentFileScans)
+        $recentScans = collect($recentUrlScans->all())
+            ->merge($recentIpScans->all())
+            ->merge($recentDomainScans->all())
+            ->merge($recentFileScans->all())
             ->sortByDesc('created_at')
             ->take(5)
             ->values();
