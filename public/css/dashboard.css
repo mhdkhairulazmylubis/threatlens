@@ -691,4 +691,12 @@ footer {
         gap: 12px;
     }
 }
+/* DEBUG HAMBURGER */
+.mobile-menu-btn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 9999;
+}
 }
