@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - ThreatLens</title>
 
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}?v=5">
 
     <style>
         .activity-section {
@@ -235,6 +235,84 @@
             color: #89939c !important;
             padding: 30px !important;
         }
+
+
+        /* MOBILE HAMBURGER + SIDEBAR DRAWER */
+        .mobile-menu-btn {
+            display: none;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface, #101820);
+            color: var(--green, #18d6a0);
+            border: 1px solid var(--border, #26343c);
+            border-radius: 9px;
+            font-size: 23px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        @media screen and (max-width: 700px) {
+            .mobile-menu-btn {
+                display: flex !important;
+            }
+
+            .topbar-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .sidebar {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                bottom: 0 !important;
+                height: 100vh !important;
+                max-height: 100vh !important;
+                overflow-y: auto !important;
+                z-index: 1001 !important;
+                transform: translateX(-105%) !important;
+                transition: transform 0.25s ease !important;
+            }
+
+            .sidebar.active {
+                transform: translateX(0) !important;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.62);
+                z-index: 1000;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                width: 100%;
+                min-width: 0;
+                margin-left: 0 !important;
+            }
+        }
+
     </style>
 </head>
 
@@ -324,6 +402,8 @@
 
     </aside>
 
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -331,12 +411,25 @@
         <!-- TOPBAR -->
         <header class="topbar">
 
-            <div>
-                <span class="breadcrumb">
-                    Workspace / Dashboard
-                </span>
+            <div class="topbar-left">
 
-                <h2>Security Overview</h2>
+                <button
+                    type="button"
+                    class="mobile-menu-btn"
+                    id="sidebarToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="breadcrumb">
+                        Workspace / Dashboard
+                    </span>
+
+                    <h2>Security Overview</h2>
+                </div>
+
             </div>
 
             <div class="topbar-right">
@@ -744,6 +837,49 @@
 
 </div>
 
+
+<!-- MOBILE SIDEBAR JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const sidebar = document.querySelector('.sidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    if (!sidebar || !toggle || !overlay) return;
+
+    function openSidebar() {
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+        toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+        if (sidebar.classList.contains('active')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+
+    overlay.addEventListener('click', closeSidebar);
+
+    sidebar.querySelectorAll('.menu').forEach(function (menu) {
+        menu.addEventListener('click', closeSidebar);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeSidebar();
+    });
+
+});
+</script>
 
 <!-- CHART.JS -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
