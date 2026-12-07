@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -74,7 +75,7 @@
         </a>
 
         <a href="{{ route('file-scanner.history') }}"
-        class="menu {{ request()->routeIs('file-scanner.history', 'file-scanner.detail') ? 'active' : '' }}">
+           class="menu {{ request()->routeIs('file-scanner.history', 'file-scanner.detail') ? 'active' : '' }}">
             ▧ File Scan History
         </a>
 
@@ -114,20 +115,37 @@
 
     </aside>
 
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <!-- TOPBAR -->
         <header class="topbar">
 
-            <div>
-                <span class="breadcrumb">
-                    Workspace / @yield('breadcrumb', 'Security Analysis')
-                </span>
+            <div class="topbar-left">
 
-                <h2>
-                    @yield('page-heading', 'Security Analysis')
-                </h2>
+                <!-- MOBILE HAMBURGER BUTTON -->
+                <button
+                    type="button"
+                    class="mobile-menu-btn"
+                    id="sidebarToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="breadcrumb">
+                        Workspace / @yield('breadcrumb', 'Security Analysis')
+                    </span>
+
+                    <h2>
+                        @yield('page-heading', 'Security Analysis')
+                    </h2>
+                </div>
+
             </div>
 
             <div class="topbar-right">
@@ -160,6 +178,57 @@
 
 <!-- PAGE JAVASCRIPT -->
 @yield('scripts')
+
+<!-- MOBILE SIDEBAR JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const sidebar = document.querySelector('.sidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    if (!sidebar || !toggle || !overlay) {
+        return;
+    }
+
+    function openSidebar() {
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+        toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+
+        if (sidebar.classList.contains('active')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+
+    });
+
+    overlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar after selecting a menu
+    sidebar.querySelectorAll('.menu').forEach(function (menu) {
+        menu.addEventListener('click', closeSidebar);
+    });
+
+    // Close sidebar when pressing Escape
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeSidebar();
+        }
+    });
+
+});
+</script>
 
 </body>
 </html>
