@@ -617,6 +617,7 @@ footer {
 
 }
 
+
 /* =========================
    SMALL MOBILE
 ========================= */
@@ -656,8 +657,11 @@ footer {
     .module-card {
         padding: 20px;
     }
+}
 
- /* MOBILE HAMBURGER BUTTON */
+/* =========================
+   MOBILE HAMBURGER BUTTON
+========================= */
 
 .mobile-menu-btn {
     display: none;
@@ -682,7 +686,10 @@ footer {
     gap: 14px;
 }
 
+/* MOBILE RESPONSIVE */
+
 @media screen and (max-width: 700px) {
+
     .mobile-menu-btn {
         display: flex !important;
     }
@@ -692,5 +699,4 @@ footer {
         align-items: center;
         gap: 12px;
     }
-}
 }
