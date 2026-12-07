@@ -1,0 +1,527 @@
+/* =========================================
+   THREATLENS - IP SCANNER
+   SOC DARK INTERFACE
+========================================= */
+
+.ip-page {
+    width: 100%;
+    color: #f0f5f4;
+    font-family: 'Inter', sans-serif;
+}
+
+.ip-page [hidden] {
+    display: none !important;
+}
+
+/* HEADER */
+.ip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.ip-eyebrow {
+    display: block;
+    color: #20d99a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin-bottom: 11px;
+}
+
+.ip-header h1 {
+    color: #f0f5f4;
+    font-size: 29px;
+    font-weight: 750;
+    margin: 0 0 10px;
+}
+
+.ip-header p {
+    color: #89999c;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.ip-header-actions {
+    flex-shrink: 0;
+}
+
+.ip-history-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid #263842;
+    border-radius: 8px;
+    background: #101820;
+    color: #cbd8d8;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.ip-history-btn:hover {
+    border-color: #20d99a;
+    color: #20d99a;
+    background: #12231f;
+}
+
+/* SCANNER PANEL */
+.ip-scanner-panel {
+    padding: 26px;
+    margin-bottom: 32px;
+    border: 1px solid #24343d;
+    border-radius: 12px;
+    background: #101820;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+}
+
+.ip-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.ip-panel-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(32, 217, 154, .12);
+    color: #20d99a;
+    font-size: 22px;
+}
+
+.ip-panel-heading h3 {
+    color: #f0f5f4;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.ip-panel-heading p {
+    color: #89999c;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* FORM */
+.ip-label {
+    display: block;
+    color: #9aabad;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.ip-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.ip-input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid #293b45;
+    border-radius: 7px;
+    outline: none;
+    background: #0b1218;
+    color: #f0f5f4;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.ip-input::placeholder {
+    color: #647579;
+}
+
+.ip-input:focus {
+    border-color: #20d99a;
+    box-shadow: 0 0 0 3px rgba(32, 217, 154, .08);
+}
+
+.ip-submit-btn {
+    min-width: 145px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 7px;
+    background: #20d99a;
+    color: #07130f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ip-submit-btn:hover {
+    background: #38efb0;
+    transform: translateY(-1px);
+}
+
+.ip-submit-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ip-hint {
+    color: #718489;
+    font-size: 10px;
+    margin: 10px 0 0;
+}
+
+/* MESSAGE */
+.ip-message {
+    display: none;
+    margin-top: 16px;
+    padding: 13px 15px;
+    border: 1px solid #29404a;
+    border-radius: 7px;
+    background: #111e28;
+    color: #cbd8d8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ip-message:not(:empty) {
+    display: block;
+}
+
+.ip-message.loading {
+    border-color: rgba(32, 217, 154, .3);
+    color: #20d99a;
+}
+
+.ip-message.success {
+    border-color: rgba(32, 217, 154, .3);
+    color: #20d99a;
+}
+
+.ip-message.error {
+    border-color: rgba(255, 112, 112, .35);
+    color: #ff7777;
+}
+
+/* NOTICE */
+.ip-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 15px;
+    border: 1px solid #263b4c;
+    border-radius: 8px;
+    background: #14212c;
+}
+
+.ip-notice span {
+    color: #20d99a;
+    font-size: 14px;
+}
+
+.ip-notice p {
+    color: #899fa9;
+    font-size: 10px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* SECTION */
+.ip-section {
+    margin-top: 32px;
+}
+
+.ip-section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.ip-section-heading h2 {
+    color: #f0f5f4;
+    font-size: 20px;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.ip-section-heading p {
+    color: #89999c;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* RESULT */
+.ip-result-panel {
+    margin-bottom: 32px;
+}
+
+.ip-completed-indicator {
+    color: #20d99a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ip-target-panel {
+    padding: 23px;
+    border: 1px solid #263842;
+    border-radius: 11px;
+    background: #101820;
+}
+
+.ip-target-panel h3 {
+    color: #f0f5f4;
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+.ip-target-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.ip-target-item {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #253740;
+    border-radius: 8px;
+    background: #0c141a;
+}
+
+.ip-target-item span {
+    display: block;
+    color: #829598;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.ip-target-item strong {
+    display: block;
+    color: #e7f0ef;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.ip-risk-wrapper {
+    margin-top: 23px;
+}
+
+.ip-risk {
+    display: inline-flex;
+    padding: 9px 15px;
+    border: 1px solid #34434a;
+    border-radius: 6px;
+    background: #16232a;
+    color: #cbd8d8;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ip-risk.low {
+    color: #20d99a;
+    background: rgba(32, 217, 154, .1);
+    border-color: rgba(32, 217, 154, .3);
+}
+
+.ip-risk.medium {
+    color: #f5bd55;
+    background: rgba(245, 189, 85, .1);
+    border-color: rgba(245, 189, 85, .3);
+}
+
+.ip-risk.high {
+    color: #ff7070;
+    background: rgba(255, 112, 112, .1);
+    border-color: rgba(255, 112, 112, .3);
+}
+
+/* STATISTICS */
+.ip-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ip-stat {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #263842;
+    border-radius: 10px;
+    background: #101820;
+    transition: .2s;
+}
+
+.ip-stat:hover {
+    transform: translateY(-3px);
+    border-color: #3b505a;
+}
+
+.ip-stat span {
+    display: block;
+    color: #89999c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    line-height: 1.5;
+}
+
+.ip-stat strong {
+    display: block;
+    margin-top: 13px;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.ip-stat small {
+    display: block;
+    margin-top: 7px;
+    color: #718489;
+    font-size: 10px;
+}
+
+.ip-stat.malicious strong {
+    color: #ff6666;
+}
+
+.ip-stat.suspicious strong {
+    color: #f5bd55;
+}
+
+.ip-stat.harmless strong {
+    color: #20d99a;
+}
+
+.ip-stat.undetected strong {
+    color: #83b7d8;
+}
+
+/* DISCLAIMER */
+.ip-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 17px;
+    padding: 13px 15px;
+    border: 1px solid #263842;
+    border-radius: 7px;
+    background: #0e171e;
+}
+
+.ip-disclaimer span {
+    color: #f5bd55;
+}
+
+.ip-disclaimer p {
+    color: #89999c;
+    font-size: 10px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* CAPABILITIES */
+.ip-capabilities-section {
+    margin-top: 32px;
+}
+
+.ip-capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.ip-capability-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #263842;
+    border-radius: 10px;
+    background: #101820;
+    transition: .2s;
+}
+
+.ip-capability-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(32, 217, 154, .5);
+    background: #121e25;
+}
+
+.ip-capability-card span {
+    display: block;
+    color: #20d99a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.ip-capability-card h3 {
+    color: #edf5f3;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.ip-capability-card p {
+    color: #89999c;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .ip-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ip-capabilities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ip-header {
+        flex-direction: column;
+    }
+
+    .ip-header h1 {
+        font-size: 23px;
+    }
+
+    .ip-scanner-panel {
+        padding: 18px;
+    }
+
+    .ip-input-group {
+        flex-direction: column;
+    }
+
+    .ip-submit-btn {
+        min-height: 44px;
+    }
+
+    .ip-target-grid,
+    .ip-stats-grid,
+    .ip-capabilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-section-heading {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,442 @@
+/* =========================================
+   THREATLENS - IP SCAN DETAIL
+   SOC DARK INTERFACE
+========================================= */
+
+.ip-detail-page {
+    width: 100%;
+    color: #f0f5f4;
+    font-family: 'Inter', sans-serif;
+}
+
+/* HEADER */
+.ip-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.ip-detail-eyebrow {
+    display: block;
+    color: #20d99a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 10px;
+}
+
+.ip-detail-header h1 {
+    color: #f0f5f4;
+    font-size: 28px;
+    font-weight: 750;
+    margin: 0 0 10px;
+}
+
+.ip-detail-header p {
+    color: #89999c;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.ip-detail-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 11px 16px;
+    border: 1px solid #263842;
+    border-radius: 8px;
+    background: #101820;
+    color: #cbd8d8;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.ip-detail-back-btn:hover {
+    border-color: #20d99a;
+    color: #20d99a;
+}
+
+/* STATUS PANEL */
+.ip-detail-status-panel {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 21px;
+    margin-bottom: 30px;
+    border: 1px solid #263842;
+    border-radius: 11px;
+    background: #101820;
+}
+
+.ip-detail-status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(32, 217, 154, .12);
+    color: #20d99a;
+    font-size: 25px;
+}
+
+.ip-detail-status-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ip-detail-status-content .ip-detail-eyebrow {
+    margin-bottom: 6px;
+}
+
+.ip-detail-status-content h2 {
+    color: #f0f5f4;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.ip-detail-status-content p {
+    color: #89999c;
+    font-size: 11px;
+    margin: 0;
+}
+
+.ip-detail-status-badge {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.ip-detail-status-badge.completed {
+    color: #20d99a;
+    border: 1px solid rgba(32, 217, 154, .25);
+    background: rgba(32, 217, 154, .09);
+}
+
+.ip-detail-status-badge.failed {
+    color: #ff7777;
+    border: 1px solid rgba(255, 112, 112, .25);
+    background: rgba(255, 112, 112, .09);
+}
+
+/* SECTIONS */
+.ip-detail-section {
+    margin-top: 30px;
+}
+
+.ip-detail-section-heading {
+    margin-bottom: 17px;
+}
+
+.ip-detail-section-heading h2 {
+    color: #f0f5f4;
+    font-size: 20px;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.ip-detail-section-heading p {
+    color: #89999c;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* INFORMATION PANEL */
+.ip-detail-information-panel {
+    padding: 22px;
+    border: 1px solid #263842;
+    border-radius: 11px;
+    background: #101820;
+}
+
+.ip-detail-information-item {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #253740;
+    border-radius: 8px;
+    background: #0c141a;
+}
+
+.ip-detail-information-item > span:first-child {
+    display: block;
+    color: #829598;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .9px;
+    margin-bottom: 10px;
+}
+
+.ip-detail-information-item strong {
+    display: block;
+    color: #e7f0ef;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.ip-detail-information-item.full-width {
+    margin-bottom: 14px;
+}
+
+.ip-detail-information-item .ip-detail-address {
+    color: #20d99a;
+    font-family: monospace;
+    font-size: 15px;
+}
+
+.ip-detail-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* RISK BADGES */
+.ip-detail-risk-badge {
+    display: inline-flex !important;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+.ip-detail-risk-badge.risk-low {
+    color: #20d99a;
+    border-color: rgba(32, 217, 154, .25);
+    background: rgba(32, 217, 154, .09);
+}
+
+.ip-detail-risk-badge.risk-medium {
+    color: #f5bd55;
+    border-color: rgba(245, 189, 85, .25);
+    background: rgba(245, 189, 85, .09);
+}
+
+.ip-detail-risk-badge.risk-high {
+    color: #ff7777;
+    border-color: rgba(255, 112, 112, .25);
+    background: rgba(255, 112, 112, .09);
+}
+
+.ip-detail-risk-badge.risk-unknown {
+    color: #aab8bb;
+    border-color: #34434a;
+    background: #17232a;
+}
+
+/* STATISTICS */
+.ip-detail-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ip-detail-stat-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #263842;
+    border-radius: 10px;
+    background: #101820;
+    transition: .2s;
+}
+
+.ip-detail-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #3b505a;
+}
+
+.ip-detail-stat-card span {
+    display: block;
+    color: #89999c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    line-height: 1.6;
+}
+
+.ip-detail-stat-card strong {
+    display: block;
+    margin-top: 13px;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.ip-detail-stat-card small {
+    display: block;
+    margin-top: 7px;
+    color: #718489;
+    font-size: 10px;
+}
+
+.ip-detail-stat-card.malicious strong {
+    color: #ff6666;
+}
+
+.ip-detail-stat-card.suspicious strong {
+    color: #f5bd55;
+}
+
+.ip-detail-stat-card.harmless strong {
+    color: #20d99a;
+}
+
+.ip-detail-stat-card.undetected strong {
+    color: #83b7d8;
+}
+
+/* ERROR PANEL */
+.ip-detail-error-panel {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid rgba(255, 112, 112, .3);
+    border-radius: 10px;
+    background: rgba(255, 112, 112, .06);
+}
+
+.ip-detail-error-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ip-detail-error-heading span {
+    color: #ff7777;
+    font-size: 18px;
+}
+
+.ip-detail-error-heading h3 {
+    color: #ff7777;
+    font-size: 14px;
+    margin: 0;
+}
+
+.ip-detail-error-panel p {
+    color: #c4a5a5;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+/* SECURITY NOTE */
+.ip-detail-note-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 23px;
+    padding: 15px;
+    border: 1px solid #263842;
+    border-radius: 8px;
+    background: #0e171e;
+}
+
+.ip-detail-note-panel span {
+    color: #20d99a;
+    font-size: 14px;
+}
+
+.ip-detail-note-panel p {
+    color: #89999c;
+    font-size: 10px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* FOOTER ACTIONS */
+.ip-detail-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.ip-detail-secondary-btn,
+.ip-detail-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 16px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.ip-detail-secondary-btn {
+    border: 1px solid #34434a;
+    background: #17232a;
+    color: #cbd8d8;
+}
+
+.ip-detail-secondary-btn:hover {
+    border-color: #20d99a;
+    color: #20d99a;
+}
+
+.ip-detail-primary-btn {
+    border: 1px solid #20d99a;
+    background: #20d99a;
+    color: #07130f;
+}
+
+.ip-detail-primary-btn:hover {
+    background: #38efb0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .ip-detail-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ip-detail-header {
+        flex-direction: column;
+    }
+
+    .ip-detail-header h1 {
+        font-size: 23px;
+    }
+
+    .ip-detail-status-panel {
+        flex-wrap: wrap;
+    }
+
+    .ip-detail-status-badge {
+        margin-left: 64px;
+    }
+
+    .ip-detail-information-grid,
+    .ip-detail-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-detail-information-panel {
+        padding: 15px;
+    }
+
+    .ip-detail-footer-actions {
+        flex-direction: column;
+    }
+
+    .ip-detail-footer-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
